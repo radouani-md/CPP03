@@ -29,7 +29,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap &obj)
     return (*this);
 }
 
-ClapTrap::~ClapTrap(void) { std::cout << "The Destractor Called " << std::endl ;}
+ClapTrap::~ClapTrap(void) { std::cout << "ClapTrap " <<  name << " Destractor Called " << std::endl ;}
 
 void ClapTrap::attack(const std::string& target)
 {
@@ -55,7 +55,7 @@ void ClapTrap::takeDamage(unsigned int amount)
         return ;
     }
     hitPoints -= amount;
-    if (hitPoints < 0)
+    if (hitPoints <= 0)
         hitPoints = 0;
     std::cout << "ClapTrap " << name << " takes " << amount << " damage its health: " << hitPoints << std::endl;
 }
@@ -73,8 +73,10 @@ void ClapTrap::beRepaired(unsigned int amount)
         std::cout << "ClapTrap " << name << " cannot repair" << std::endl;
         return ;
     }
-
+    if (hitPoints >= -1U - amount + 1)
+        hitPoints = -1;
+    else
+        hitPoints = hitPoints + amount;
     EnergyPoints--;
-    hitPoints += amount;
     std::cout << name << " repair " << amount << " Hit points" << std::endl ;
 }

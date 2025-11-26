@@ -2,7 +2,6 @@
 
 ClapTrap::ClapTrap(std::string name) : name(name), hitPoints(10), EnergyPoints(10), AttackDamage(0)
 {
-    this->name = name;
     std::cout << "ClapTrap " << this->name << " Constractor Called " << std::endl ;
 }
 
@@ -55,7 +54,7 @@ void ClapTrap::takeDamage(unsigned int amount)
         return ;
     }
     hitPoints -= amount;
-    if (hitPoints < 0)
+    if (hitPoints <= 0)
         hitPoints = 0;
     std::cout << "ClapTrap " << name << " takes " << amount << " damage its health: " << hitPoints << std::endl;
 }
@@ -73,8 +72,10 @@ void ClapTrap::beRepaired(unsigned int amount)
         std::cout << "ClapTrap " << name << " cannot repair" << std::endl;
         return ;
     }
-
+    if (amount && hitPoints >= -1U - amount + 1)
+        hitPoints = -1;
+    else
+        hitPoints = hitPoints + amount;
     EnergyPoints--;
-    hitPoints += amount;
     std::cout << name << " repair " << amount << " Hit points" << std::endl ;
 }

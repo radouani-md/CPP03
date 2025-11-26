@@ -7,9 +7,9 @@ class ClapTrap
 {
     protected :
         std::string name;
-        int         hitPoints;
-        int         EnergyPoints;
-        int         AttackDamage;
+        unsigned int         hitPoints;
+        unsigned int         EnergyPoints;
+        unsigned int         AttackDamage;
     public :
         ClapTrap(std::string name);
         ClapTrap(void);

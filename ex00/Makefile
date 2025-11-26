@@ -4,7 +4,7 @@ CFLAGS = -Wextra -Wall -Werror -std=c++98
 
 CC = c++
 
-SRC = ClapTrap.cpp ClapTrap.hpp main.cpp
+SRC = ClapTrap.cpp main.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
